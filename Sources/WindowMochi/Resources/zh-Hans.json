@@ -71,5 +71,7 @@
   "shots_launch_help": "无法打开截屏工具：%@。文件夹路径已复制。请自行按 Command + Shift + 5，再选“选项 → 存储到 → 其他位置”完成设置。",
   "shots_select_all": "全选",
   "shots_deselect_all": "取消全选",
-  "restore_displays": "已重新匹配的屏幕：%d\n缺少或无法明确匹配的屏幕：%d\n\n只有一台可用外接屏幕时，会承接缺少的外接位置；无法匹配的屏幕则使用内置或主屏幕。请确认位置后，再保存此环境的布局。"
+  "restore_displays": "已重新匹配的屏幕：%d\n缺少或无法明确匹配的屏幕：%d\n\n只有一台可用外接屏幕时，会承接缺少的外接位置；无法匹配的屏幕则使用内置或主屏幕。请确认位置后，再保存此环境的布局。",
+  "notch_open": "打开 WindowMochi 菜单",
+  "notch_hint": "点击刘海下方的 Mochi，即可打开布局与截图功能。快捷键：Control + Option + Command + M。"
 }

@@ -83,7 +83,8 @@ func windows() -> [Window] {
 }
 
 final class App: NSObject, NSApplicationDelegate {
-    var item: NSStatusItem!
+    var actionMenu = NSMenu()
+    private var notch: NotchController?
     var layouts: [Layout] = []
     var hotkeys: Hotkeys?
     var activeIndex: Int?
@@ -95,16 +96,13 @@ final class App: NSObject, NSApplicationDelegate {
             do { layouts = try JSONDecoder().decode([Layout].self, from: data) }
             catch { message(L("load_error"), L("load_detail", file.path)) }
         }
-        item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-        let menuIcon = NSApp.applicationIconImage.copy() as? NSImage
-        menuIcon?.size = NSSize(width: 22, height: 22)
-        item.button?.image = menuIcon
-        item.button?.setAccessibilityLabel("WindowMochi")
-        item.button?.toolTip = "WindowMochi"
         rebuild()
+        notch = NotchController { [weak self] in self?.actionMenu }
+        notch?.show()
         hotkeys = Hotkeys { [weak self] id in
             guard let self = self else { return }
-            if id == 12 { self.screenshots.show() }
+            if id == 13 { self.notch?.openMenu() }
+            else if id == 12 { self.screenshots.show() }
             else if id <= 9 { self.restoreLayout(Int(id) - 1, quiet: true) }
             else { self.cycle(id == 10 ? 1 : -1) }
         }
@@ -153,7 +151,8 @@ final class App: NSObject, NSApplicationDelegate {
         add(L("folder"), #selector(openFolder), to: menu)
         add(L("permission"), #selector(permission), to: menu)
         add(L("quit"), #selector(quit), to: menu)
-        item.menu = menu
+        actionMenu = menu
+        notch?.localize()
     }
     func add(_ title: String, _ action: Selector, to menu: NSMenu) {
         let row = NSMenuItem(title: title, action: action, keyEquivalent: ""); row.target = self; menu.addItem(row)

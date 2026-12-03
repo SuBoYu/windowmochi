@@ -7,7 +7,7 @@ The project is hosted at [SuBoYu/windowmochi](https://github.com/SuBoYu/windowmo
 | Field | Value |
 | --- | --- |
 | Name | `windowmochi` |
-| Description | `A cute macOS menu bar app that remembers your window layouts and restores them across multiple displays, with global shortcuts and multilingual support.` |
+| Description | `A cute macOS notch companion that remembers your window layouts, restores them across displays, and keeps recent screenshots close at hand.` |
 | Visibility | Private for personal development, or Public when ready to share |
 | Suggested topics | `macos`, `swift`, `window-manager`, `multi-monitor`, `productivity`, `mochi` |
 

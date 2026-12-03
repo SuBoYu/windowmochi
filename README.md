@@ -1,6 +1,6 @@
 # WindowMochi
 
-A cute macOS menu bar app that remembers your window layouts and restores them across multiple displays, with global shortcuts and multilingual support.
+A cute macOS notch companion that remembers your window layouts, restores them across displays, and keeps recent screenshots close at hand.
 
 <p align="center">
   <img src="assets/branding/windowmochi-mascot-v1.png" alt="WindowMochi, a mochi mascot holding two windows" width="320">
@@ -28,7 +28,7 @@ cd windowmochi
 open dist/WindowMochi.app
 ```
 
-WindowMochi runs in the menu bar; it does not open a regular app window. Click the mochi icon near the top-right corner of your screen.
+WindowMochi lives just beneath the MacBook notch. Click the black **Mochi** tab to open layouts, screenshots, settings, and Quit. There is no menu-bar status icon. On a screen without a notch, the tab sits at the top center below the menu bar. Press **Control + Option + Command + M** to open the same menu from anywhere.
 
 The build script compiles the app, creates its mascot icon, and applies a local ad-hoc signature. The app is not notarized by Apple. Rebuilding may require granting Accessibility permission again.
 
@@ -53,7 +53,7 @@ https://github.com/SuBoYu/windowmochi
 3. Read README.md and scripts/build.sh. Build with ./scripts/build.sh
    if dist/WindowMochi.app does not exist or I request a rebuild.
 4. Open dist/WindowMochi.app using its absolute path and check whether
-   the process is running. Tell me where to find its menu bar icon.
+   the process is running. Tell me where to find its notch tab.
 5. Guide me through granting Accessibility permission to that exact
    app in System Settings. Let me make the permission change myself.
 6. Walk me through saving a layout, moving a window, and restoring
@@ -73,7 +73,7 @@ Start Claude Code in your existing checkout and ask:
 ```text
 Open the existing dist/WindowMochi.app from this checkout using its
 absolute path, then verify that it is running. Do not rebuild it.
-If it is already running, tell me how to find its menu bar icon.
+If it is already running, tell me how to find its notch tab.
 ```
 
 If Claude cannot find your checkout, give it the local folder path. It can then run:
@@ -154,6 +154,7 @@ Deleting a layout removes its saved configuration from disk without moving or cl
 | Control + Option + Command + → | Restore the next layout, wrapping to the first |
 | Control + Option + Command + ← | Restore the previous layout, wrapping to the last |
 | Control + Option + Command + S | Open the screenshot shelf |
+| Control + Option + Command + M | Open the Mochi notch menu |
 
 Shortcuts work while WindowMochi is running, including when another app is in the foreground. The menu shows layout order and the currently selected layout. Before a layout has been selected, → starts with the first layout and ← starts with the last. Layouts beyond the first nine remain available through the arrow shortcuts and menu.
 
@@ -192,7 +193,7 @@ The file contains app identifiers, window titles, display identifiers, and windo
 
 ## Branding and upgrades
 
-The WindowMochi mascot appears in the app icon, menu bar, and About dialog. `scripts/build-icon.sh` packages `assets/branding/windowmochi-mascot-v1.png` into macOS icon sizes and an ICNS file using built-in macOS tools.
+The WindowMochi mascot appears in the app icon, notch tab, and About dialog. `scripts/build-icon.sh` packages `assets/branding/windowmochi-mascot-v1.png` into macOS icon sizes and an ICNS file using built-in macOS tools.
 
 The app was originally named WindowHabit. Its bundle identifier remains `local.windowhabit.app`, and its storage folder retains the old name to preserve existing language preferences and layouts. The Swift target and app bundle are now named WindowMochi. Quit the old version before opening `dist/WindowMochi.app` to avoid competing shortcut registrations.
 
@@ -279,3 +280,20 @@ python3 tests/check_restore_rules.py
 ```
 
 The tests cover external reconnection, changed-title matching, negative display origins, Dock/menu-bar offsets, legacy snapshots, ambiguous monitors, minimum-size refusal, and delayed window updates. Actual work/home hardware transitions still require verification on both setups.
+
+## Notch companion
+
+Starting with 0.7.0, Mochi uses a small independent panel beneath the camera housing instead of an icon in the menu bar. The physical camera cutout cannot display app content; the tab stays inside the unobscured screen area using macOS safe-area and auxiliary-area information.
+
+- Click the **Mochi** tab or press **Control + Option + Command + M** to open the existing action menu. Layout restoration, screenshot access, language settings, permissions, and Quit remain available.
+- A connected display with a camera cutout is preferred, followed by the built-in display and then the primary available display. In a closed-lid setup with only an external screen, the tab moves to its top center.
+- Display connections, arrangement changes, Space switches, and session reactivation reposition the tab. Merely showing the tab does not take keyboard focus from your current app.
+- This is a launcher for Mochi's current actions. It does not replace macOS's system controls or draw inside the physical camera cutout.
+
+Safe-area placement checks run with:
+
+```sh
+python3 tests/check_notch_geometry.py
+```
+
+Manual checks: click the tab and open screenshots; invoke the menu with its shortcut; test both notched and non-notched screens, disconnect/reconnect an external display, close the laptop lid with an external display available, and switch Spaces/full-screen apps. Placement tests do not substitute for those hardware and desktop checks.
