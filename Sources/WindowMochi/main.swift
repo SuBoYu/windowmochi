@@ -109,6 +109,7 @@ final class App: NSObject, NSApplicationDelegate {
         let conflicts = hotkeys?.register() ?? []
         if !conflicts.isEmpty { message(L("hotkey_error"), L("hotkey_detail", conflicts.joined(separator: ", "))) }
         if CommandLine.arguments.contains("--show-screenshots") { screenshots.show() }
+        if CommandLine.arguments.contains("--show-notch-menu") { DispatchQueue.main.asyncAfter(deadline: .now() + 0.3) { [weak self] in self?.notch?.openMenu() } }
     }
     func rebuild() {
         let menu = NSMenu()

@@ -73,5 +73,8 @@
   "shots_deselect_all": "選択を解除",
   "restore_displays": "再対応付けした画面：%d\n不在または対応が不明な画面：%d\n\n外部画面が1台だけの場合は、不在の外部画面の役割に使用します。不明な画面は内蔵または主画面に戻します。位置を確認してから、この環境の配置を保存してください。",
   "notch_open": "WindowMochi メニューを開く",
-  "notch_hint": "ノッチの下の Mochi をクリックして配置や画像を開きます。ショートカット：Control + Option + Command + M。"
+  "notch_hint": "ノッチ付近にポインタを置くと Mochi が現れます。クリックで操作、離れると非表示になります。Control + Option + Command + M でも開けます。",
+  "notch_menu_title": "Mochi 操作パネル",
+  "notch_close": "閉じる",
+  "notch_back": "戻る"
 }

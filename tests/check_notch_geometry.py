@@ -31,5 +31,5 @@ build = root / '.build/notch-test'; build.mkdir(parents=True, exist_ok=True)
 source = build / 'main.swift'; source.write_text(fixture)
 flags = []
 if (root / '.build/overlay.json').exists(): flags = ['-vfsoverlay', str(root / '.build/overlay.json')]
-subprocess.run(['xcrun','swiftc','-swift-version','5','-module-cache-path',str(root / '.build/module-cache2'),*flags,str(root / 'Sources/WindowMochi/NotchController.swift'),str(source),'-o',str(build/'test')],check=True)
+subprocess.run(['xcrun','swiftc','-swift-version','5','-module-cache-path',str(root / '.build/module-cache2'),*flags,str(root / 'Sources/WindowMochi/NotchInteraction.swift'),str(root / 'Sources/WindowMochi/NotchController.swift'),str(source),'-o',str(build/'test')],check=True)
 subprocess.run([str(build/'test')],check=True)

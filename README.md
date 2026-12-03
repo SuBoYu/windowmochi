@@ -28,7 +28,7 @@ cd windowmochi
 open dist/WindowMochi.app
 ```
 
-WindowMochi lives just beneath the MacBook notch. Click the black **Mochi** tab to open layouts, screenshots, settings, and Quit. There is no menu-bar status icon. On a screen without a notch, the tab sits at the top center below the menu bar. Press **Control + Option + Command + M** to open the same menu from anywhere.
+WindowMochi stays hidden at the MacBook notch until you move the pointer to that area. Click the revealed **Mochi** tab to open a readable control panel for layouts, screenshots, settings, and Quit. Move away to retract it. There is no menu-bar status icon. On a screen without a notch, hover near the top center instead. Press **Control + Option + Command + M** to open or close the controls from anywhere.
 
 The build script compiles the app, creates its mascot icon, and applies a local ad-hoc signature. The app is not notarized by Apple. Rebuilding may require granting Accessibility permission again.
 
@@ -283,11 +283,11 @@ The tests cover external reconnection, changed-title matching, negative display 
 
 ## Notch companion
 
-Starting with 0.7.0, Mochi uses a small independent panel beneath the camera housing instead of an icon in the menu bar. The physical camera cutout cannot display app content; the tab stays inside the unobscured screen area using macOS safe-area and auxiliary-area information.
+Starting with 0.7.0, Mochi uses a small independent panel beneath the camera housing instead of an icon in the menu bar. Version 0.7.1 hides it until hover and replaces the native popup with an explicitly sized, scrollable control panel. The physical camera cutout cannot display app content; the tab stays inside the unobscured screen area using macOS safe-area and auxiliary-area information.
 
-- Click the **Mochi** tab or press **Control + Option + Command + M** to open the existing action menu. Layout restoration, screenshot access, language settings, permissions, and Quit remain available.
+- Hover at the notch to reveal the **Mochi** tab, then click it to open the control panel. Click it again to collapse the panel. Moving away from both the tab and panel retracts Mochi after a short grace period. Layout restoration, screenshot access, language settings, permissions, and Quit remain available.
 - A connected display with a camera cutout is preferred, followed by the built-in display and then the primary available display. In a closed-lid setup with only an external screen, the tab moves to its top center.
-- Display connections, arrangement changes, Space switches, and session reactivation reposition the tab. Merely showing the tab does not take keyboard focus from your current app.
+- Display connections, arrangement changes, Space switches, and session reactivation reposition the companion. Merely hovering to reveal the tab does not take keyboard focus from your current app. Opening the controls allows keyboard navigation; Escape or the close button dismisses them.
 - This is a launcher for Mochi's current actions. It does not replace macOS's system controls or draw inside the physical camera cutout.
 
 Safe-area placement checks run with:
@@ -297,3 +297,19 @@ python3 tests/check_notch_geometry.py
 ```
 
 Manual checks: click the tab and open screenshots; invoke the menu with its shortcut; test both notched and non-notched screens, disconnect/reconnect an external display, close the laptop lid with an external display available, and switch Spaces/full-screen apps. Placement tests do not substitute for those hardware and desktop checks.
+
+Notch interaction checks:
+
+```sh
+python3 tests/check_notch_interaction.py
+```
+
+The control panel uses normal text buttons, a scroll area, and in-panel submenus with a Back button. Its size is constrained to the selected display, including secondary displays with negative origins. Moving across the small tab-to-panel gap does not close it. If opened by the keyboard shortcut while the pointer is elsewhere, it stays available for keyboard use until explicitly dismissed with Escape, the close button, the tab, or the shortcut. Pointer position is sampled locally; no global keyboard/mouse event recording or additional Accessibility permission is required for hover detection.
+
+For launch troubleshooting, the existing app can open directly to its controls:
+
+```sh
+open dist/WindowMochi.app --args --show-notch-menu
+```
+
+Launch arguments apply when starting a fresh process; quit an already running copy first if needed.

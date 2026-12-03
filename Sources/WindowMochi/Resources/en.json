@@ -73,5 +73,8 @@
   "shots_deselect_all": "Deselect all",
   "restore_displays": "Remapped displays: %d\nUnavailable or ambiguous displays: %d\n\nA single available external display is used for a missing external role. Unresolved displays fall back to the built-in or primary screen. Check the positions before saving this setup again.",
   "notch_open": "Open WindowMochi menu",
-  "notch_hint": "Click Mochi beneath the notch to open layouts and screenshots. Shortcut: Control + Option + Command + M."
+  "notch_hint": "Move the pointer to the notch to reveal Mochi. Click to open controls; leave to hide. Shortcut: Control + Option + Command + M.",
+  "notch_menu_title": "Mochi controls",
+  "notch_close": "Close",
+  "notch_back": "Back"
 }
